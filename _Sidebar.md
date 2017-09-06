@@ -1,3 +1,3 @@
 * [[Home|Home]]
-  * [[Plugin Setup|Plugin Setup]]
+  * [[Maven Plugin Setup|Maven Plugin Setup]]
   * [[Reference Schema|Reference Schema]]
