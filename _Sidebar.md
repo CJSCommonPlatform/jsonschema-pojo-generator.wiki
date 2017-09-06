@@ -1,4 +1,5 @@
 * [[Home|Home]]
   * [[Maven Plugin Setup|Maven Plugin Setup]]
   * [[Plugin Generators|Plugin Generators]]
+  * [[Array Schema|Array Schema]]
   * [[Reference Schema|Reference Schema]]
