@@ -2,4 +2,4 @@
 
 ## Definitions
 
-## Converting definition to Class Type, UUID and ZonedDateTime
+## Converting definition to Class Type of UUID and ZonedDateTime
