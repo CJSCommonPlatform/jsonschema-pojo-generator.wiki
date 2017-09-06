@@ -1,7 +1,7 @@
 # Generator for domain event POJOs defined in json schemas.
 
 ## Overview
-jsonschema-pojo-generator is a maven plugin used to generate porous (events and commands) from the json schema which defines the command/event in the raml directory.
+jsonschema-pojo-generator is a maven plugin used to generate POJOs from a json schema.
 
 So given a json schema file **mycontext.events.recipe-added.json**
 
@@ -120,5 +120,6 @@ will generate two java classes:
     }
 
 ## Usage
-[[Maven Plugin Setup|Maven Plugin Setup]] - How to setup the Maven plugin to generate from schema.
-[[Reference Schema|Reference Schema]] - How to use support for reference schemas 
+* [[Maven Plugin Setup|Maven Plugin Setup]] - How to setup the Maven plugin to generate from schema
+* [[Plugin Generators|Plugin Generators]] - How to use and write your own plugin generators
+* [[Reference Schema|Reference Schema]] - How to use support for reference schemas 
