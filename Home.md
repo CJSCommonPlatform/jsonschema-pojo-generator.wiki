@@ -121,5 +121,6 @@ will generate two java classes:
 
 ## Usage
 * [[Maven Plugin Setup|Maven Plugin Setup]] - How to setup the Maven plugin to generate from schema
+* [[Array Schema|Array Schema]] - Description of support for array schemas
+* [[Reference Schema|Reference Schema]] - Description of support for reference schemas 
 * [[Plugin Generators|Plugin Generators]] - How to use and write your own plugin generators
-* [[Reference Schema|Reference Schema]] - How to use support for reference schemas 
