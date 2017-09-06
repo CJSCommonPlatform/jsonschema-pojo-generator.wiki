@@ -120,3 +120,5 @@ will generate two java classes:
     }
 
 ## Usage
+
+[[Reference Schema Support|Reference Schema Support]] - describes how references usage and support
