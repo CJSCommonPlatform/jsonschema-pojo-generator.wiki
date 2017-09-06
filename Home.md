@@ -120,5 +120,5 @@ will generate two java classes:
     }
 
 ## Usage
-
-[[Reference Schema|Reference Schema]] - describes how references usage and support
+[[Maven Plugin Setup|Maven Plugin Setup]] - How to setup the Maven plugin to generate from schema.
+[[Reference Schema|Reference Schema]] - How to use support for reference schemas 
