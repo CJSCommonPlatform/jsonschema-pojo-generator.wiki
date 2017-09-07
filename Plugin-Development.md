@@ -25,4 +25,4 @@ All Type Name Plugins implement the TypeNamePlugin interface:
     }
 
 * TypeName - Java Poet TypeName this can be wrapped then returned, for example when creating Optionals, or a completely different TypeName can be returned.
-* [[Definition|Definition]] - The definition that requires a TypeName, this can be interrogated for type. 
+* [[Definition|Definition]] - The definition that requires a new TypeName, this can be interrogated for type. 
