@@ -80,8 +80,8 @@ Will convert to the following Java Class:
 By adding Type Name Plugins to the Plugin Provider the generation of the Java Class can be changed to use specific or custom class types.
 
 Two plugins are provided for Reference Schema Defintions:
-* UuidTypeNamePlugin - Compares the end of the definition $ref value to the simple name of the UUID class.  If they match then replace the type with UUID.
-* ZonedDateTimeTypeNamePlugin - Compares the end of the defintion $ref value to the simple name of the ZonedDateTime class.  If they match then replace the type with ZonedDateTime.
+* **UuidTypeNamePlugin** - Compares the end of the definition $ref value to the simple name of the UUID class.  If they match then replace the type with UUID.
+* **ZonedDateTimeTypeNamePlugin** - Compares the end of the defintion $ref value to the simple name of the ZonedDateTime class.  If they match then replace the type with ZonedDateTime.
 
 For example the same Schema above with the plugins enabled produces:
 
