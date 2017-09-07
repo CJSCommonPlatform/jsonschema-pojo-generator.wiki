@@ -6,3 +6,6 @@ A plugin provider allows customisation of the POJO generation stage.  It supplie
 * [[Plugin Provider|Plugin Provider]] - Description and usage
 * [[Plugin Provider Development|Plugin Provider Development]] - How to develop a custom Plugin Provider
 * [[Plugin Development|Plugin Development]] - How to develop a Plugin
+* [[Provided Generator Plugins|Provided Generator Plugins]] - Description of the provided generator plugins
+* [[Provided TypeName Plugins|Provided TypeName Plugins]] - Description of the provided type name plugins 
+* [[Definition|Definition]] - Description of the internal model used for generation
