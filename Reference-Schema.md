@@ -77,7 +77,7 @@ Will convert to the following Java Class:
 
 ## Converting definition to Class Type of UUID and ZonedDateTime
 
-By adding Type Name Plugins to the Plugin Provider the generation of the Java Class can be changed to use specific or custom class types.
+By adding Type Name Plugins to the Plugin Provider the generation of the Java Class can be changed to use specific or custom class types. See [[Plugin Generators|Plugin Generators]]
 
 Two plugins are provided for Reference Schema Defintions:
 * **UuidTypeNamePlugin** - Compares the end of the definition $ref value to the simple name of the UUID class.  If they match then replace the type with UUID.
