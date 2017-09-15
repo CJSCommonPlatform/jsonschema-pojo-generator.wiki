@@ -1,28 +1,35 @@
-## Class Generator Plugin
+## Class Modifying Plugin
 All Class Generator Plugins implement the ClassGeneratorPlugin interface:
 
-    public interface ClassGeneratorPlugin {
+    public interface ClassModifyingPlugin {
     
-        TypeSpec.Builder generateWith(final TypeSpec.Builder typeSpecBuilder,
+        /**
+         * Modifies the generation of a class.
+         *
+         * @param classBuilder A builder for generating the class
+         * @param classDefinition The definition of the class from the json schema document
+         * @param pluginContext Access to any data the plugin might need
+         *
+         * @return The modified class's {@link TypeSpec} builder
+         */
+        TypeSpec.Builder generateWith(final TypeSpec.Builder classBuilder,
                                       final ClassDefinition classDefinition,
-                                      final JavaGeneratorFactory javaGeneratorFactory,
-                                      final ClassNameFactory classNameFactory,
-                                      final GenerationContext generationContext);
+                                      final PluginContext pluginContext);
     }
 
-* TypeSpec.Builder - The Java Poet TypeSpec Builder use this to add new fields and methods that generate the Java Class.  Should be the returned TypeSpec.Builder.
-* ClassDefinition - This has definition information about the Class being generated, the type class, and child definitions
-* JavaGeneratorFactory - Factory for converting child definitions into generators
-* ClassNameFactory - Returns the Java Poet TypeName for a child definition, this will also apply any TypeNamePlugins before returning the TypeName
-* GenerationContext - Can supply the source filename, package name, and output directory path.
-
-## Type Name Plugins
+## Type Modifying Plugins
 All Type Name Plugins implement the TypeNamePlugin interface:
 
-    public interface TypeNamePlugin {
+    public interface TypeModifyingPlugin {
     
+        /**
+         * Modifies the TypeName (used as constructor parameters and getter return types) of
+         * generated classes in some way.
+         *
+         * @param typeName The type name to be modified
+         * @param definition The FieldDefinition of the type to be modified
+         *
+         * @return The modified type name
+         */
         TypeName modifyTypeName(final TypeName typeName, final Definition definition);
     }
-
-* TypeName - Java Poet TypeName this can be wrapped then returned, for example when creating Optionals, or a completely different TypeName can be returned.
-* [[Definition|Definition]] - The definition that requires a new TypeName, this can be interrogated for type. 
