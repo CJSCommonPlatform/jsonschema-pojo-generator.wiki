@@ -2,7 +2,7 @@
   * [[Maven Plugin Setup|Maven Plugin Setup]]
   * [[Array Schema|Array Schema]]
   * [[Reference Schema|Reference Schema]]
-  * [[Plugin Generators|Plugin Generators]]
+  * [[Plugins|Plugins]]
     * [[Plugin Provider|Plugin Provider]]
     * [[Plugin Provider Development|Plugin Provider Development]]
     * [[Plugin Development|Plugin Development]]
