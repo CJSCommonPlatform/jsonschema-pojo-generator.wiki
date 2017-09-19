@@ -50,7 +50,30 @@ This plugin allows pojos to support additional properties in your json file. The
       "additionalProperties": true
     }
 
-If this is set to true then it would be possible to have a json document that fulfils the schema, but would fail to be parsed into the java pojo:
+If this is set to true then it would be possible to have a json document that fulfils the schema, but would fail to be parsed into the java pojo. This plugin adds a java.util.Map as a field in your pojo with getters and setters for access. This is then parsable to and from json:
+
+    public class MyPojo {
+        private final UUID myProperty;
+        private final Map<String, Object> additionalProperties = new HashMap<>();
+
+   public MyPojo(final UUID myProperty) {
+       this.myProperty = myProperty;
+   }
+
+   public UUID getMyProperty() {
+       return myProperty;
+   }
+
+   @JsonAnyGetter
+   public Map<String, Object> getAdditionalProperties() {
+       return additionalProperties;
+   }
+
+   @JsonAnySetter
+   public void setAdditionalProperty(final String name, final Object value) {
+       additionalProperties.put(name, value);
+   }
+}
 
 ### AddHashcodeAndEqualsPlugin
 Add java Object.equals(Object) and Object.hashCode() to the generated class.  
