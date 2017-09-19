@@ -38,6 +38,19 @@ Adds a builder for the class as an static inner class and a static method for ac
        }
 
 ### AddAdditionalPropertiesToClassPlugin
+This plugin allows pojos to support additional properties in your json file. The json schema document has the property 'additionalProperties' on an Object. 
+
+    {
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "type": "object",
+      "properties": {
+        "myProperty": {
+        "type": "string"
+      },
+      "additionalProperties": true
+    }
+
+If this is set to true then it would be possible to have a json document that fulfils the schema, but would fail to be parsed into the java pojo:
 
 ### AddHashcodeAndEqualsPlugin
 Add java Object.equals(Object) and Object.hashCode() to the generated class.  
