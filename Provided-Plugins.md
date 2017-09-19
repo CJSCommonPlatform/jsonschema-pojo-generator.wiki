@@ -56,24 +56,26 @@ If this is set to true then it would be possible to have a json document that fu
         private final UUID myProperty;
         private final Map<String, Object> additionalProperties = new HashMap<>();
 
-   public MyPojo(final UUID myProperty) {
-       this.myProperty = myProperty;
-   }
+        public MyPojo(final UUID myProperty) {
+            this.myProperty = myProperty;
+        }
 
-   public UUID getMyProperty() {
-       return myProperty;
-   }
+        public UUID getMyProperty() {
+            return myProperty;
+        }
 
-   @JsonAnyGetter
-   public Map<String, Object> getAdditionalProperties() {
-       return additionalProperties;
-   }
+        @JsonAnyGetter
+        public Map<String, Object> getAdditionalProperties() {
+            return additionalProperties;
+        }
 
-   @JsonAnySetter
-   public void setAdditionalProperty(final String name, final Object value) {
-       additionalProperties.put(name, value);
-   }
-}
+        @JsonAnySetter
+        public void setAdditionalProperty(final String name, final Object value) {
+            additionalProperties.put(name, value);
+        }
+    }
+
+However, as you can see, to parse this into java pojos requires the Jackson annotations @JsonAnySetter and @JsonAnyGetter
 
 ### AddHashcodeAndEqualsPlugin
 Add java Object.equals(Object) and Object.hashCode() to the generated class.  
