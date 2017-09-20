@@ -130,4 +130,4 @@ will generate two java classes:
 * [[Maven Plugin Setup|Maven Plugin Setup]] - How to setup the Maven plugin to generate from schema
 * [[Array Schema|Array Schema]] - Description of support for array schemas
 * [[Reference Schema|Reference Schema]] - Description of support for reference schemas 
-* [[Plugin Generators|Plugin Generators]] - How to use and write your own plugin generators
+* [[Plugins|Plugins]] - How to use and write your own plugin generators
