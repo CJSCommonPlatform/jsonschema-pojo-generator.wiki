@@ -126,7 +126,7 @@ For example:
            }
       }
  
-### SupportUuidsPlugin
+### CustomReturnTypePlugin
 Adds support for using {@see UUID} as return types and constructor parameters in the generated class.
  
 To Use:
@@ -160,39 +160,6 @@ This will generate the following code:
                        return myProperty;
                    }
              }
-
-### SupportZonedDateTimePlugin
-Adds support for using {@see ZonedDateTime} as return types and constructor parameters in the generated class.
- 
-To Use:
-The ZonedDateTime should be specified as a reference in your json schema file:
-
-               "myProperty": {
-                   "$ref": "#/definitions/ZonedDateTime"
-               },
-               "definitions": {
-                   "ZonedDateTime": {
-                       "type": "string",
-                       "pattern": "^[1|2][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$"
-                   }
-               }
-  
-The name ZonedDateTime in the definition is important as this is how we specify that the types should be of type ZonedDateTime.
- 
-This will generate the following code:
-
-           public class MyClass {
- 
-                   private final ZonedDateTime myProperty;
- 
-                   public MyClass(final ZonedDateTime myProperty) {
-                       this.myProperty = myProperty;
-                   }
- 
-                   public ZonedDateTime getMyProperty() {
-                       return myProperty;
-                   }
-           }
  
 ## NameGeneratablePlugin
 ### FieldNameFromFileNameGeneratorPlugin
