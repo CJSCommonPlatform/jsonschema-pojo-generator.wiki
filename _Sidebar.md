@@ -3,7 +3,7 @@
   * [[Array Schema|Array Schema]]
   * [[Reference Schema|Reference Schema]]
   * [[Plugins|Plugins]]
-    * [[Plugin Provider Development|Plugin Provider Development]]
+    * [[Provided Plugins|Provided Plugins]]
     * [[Plugin Development|Plugin Development]]
     * [[Provided Generator Plugins|Provided Generator Plugins]]
     * [[Provided TypeName Plugins|Provided TypeName Plugins]]
