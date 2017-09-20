@@ -9,10 +9,10 @@ The POJO generator supports definitions in a schema for example:
       "additionalProperties": false,
       "properties": {
         "recordId": {
-          "$ref": "#/definitions/UUID"
+          "$ref": "#/definitions/java.util.UUID"
         },
         "payByDate": {
-          "$ref": "#/definitions/ZonedDateTime"
+          "$ref": "#/definitions/java.time.ZonedDateTime"
         },
         "lumpSumAmount": {
           "$ref": "#/definitions/money"
@@ -24,11 +24,11 @@ The POJO generator supports definitions in a schema for example:
         "lumpSumAmount"
       ],
       "definitions": {
-        "UUID": {
+        "java.util.UUID": {
           "type": "string",
           "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$"
         },
-        "ZonedDateTime": {
+        "java.time.ZonedDateTime": {
           "type": "string",
           "pattern": "^[1|2][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$"
         },
@@ -77,11 +77,10 @@ Will convert to the following Java Class:
 
 ## Converting definition to Class Type of UUID and ZonedDateTime
 
-By adding Type Name Plugins to the Plugin Provider the generation of the Java Class can be changed to use specific or custom class types. See [[Plugin Generators|Plugin Generators]]
+By adding Type Name Plugins the generation of the Java Class can be changed to use specific or custom class types. See [[Plugins|Plugins]]
 
-Two plugins are provided for Reference Schema Defintions:
-* **UuidTypeNamePlugin** - Compares the end of the definition $ref value to the simple name of the UUID class.  If they match then replace the type with UUID.
-* **ZonedDateTimeTypeNamePlugin** - Compares the end of the defintion $ref value to the simple name of the ZonedDateTime class.  If they match then replace the type with ZonedDateTime.
+A plugin is provided for Reference Schema Definitions:
+* **CustomReturnTypePlugin** - Adds support for using custom types as return types and constructor parameters in the generated class.
 
 For example the same Schema above with the plugins enabled produces:
 
