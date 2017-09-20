@@ -1,6 +1,51 @@
 ## Introduction
 Plugins provide a means to change the Java Classes that are generated.  There are three different types of plugin that can be added to the generator: ClassModifyingPlugin, TypeModifyPlugin and NameGeneratablePlugin.  Each type works on a different stage of the generation process.
 
+### Maven Plugin Setup
+Add plugins to the generator by adding the plugins tag to the generatorProperties tag, see below:
+
+    <configuration>
+      ...
+      <generatorProperties>
+        <plugins>
+          uk.gov.justice.generation.pojo.plugin.classmodifying.MakeClassSerializablePlugin,
+          uk.gov.justice.generation.pojo.plugin.typemodifying.SupportJavaOptionalsPlugin,
+          uk.gov.justice.generation.pojo.plugin.typemodifying.CustomReturnTypePlugin
+        </plugins>
+      </generatorProperties>
+      ...
+    </configuration>
+
+The plugins are listed by delimiting them with ','.
+
+The default plugins can be disabled by adding the following to the generatorProperties tag:
+
+    <configuration>
+      ...
+      <generatorProperties>
+        ...
+        <excludeDefaultPlugins>true</excludeDefaultPlugins>
+        ...
+      </generatorProperties>
+      ...
+    </configuration>
+
+If the default plugins are disabled then you must provide your own plugins for creating the fields and methods of the Java POJO.
+
+You can disable the default POJO Builder plugin (GenerateBuilderForClassPlugin), by excluding defaults then adding the field and method plugin back to the list, see below:
+
+    <configuration>
+      ...
+      <generatorProperties>
+        <excludeDefaultPlugins>true</excludeDefaultPlugins>
+        <plugins>
+          uk.gov.justice.generation.pojo.plugin.classmodifying.AddFieldsAndMethodsToClassPlugin
+        </plugins>
+      </generatorProperties>
+      ...
+    </configuration>
+
+
 ### ClassModifyingPlugin
 This works by applying changes to the Java Poet TypeSpec.Builder, before generation is completed.  Two default plugins are setup: AddFieldsAndMethodsToClassPlugin, GenerateBuilderForClassPlugin.
 
