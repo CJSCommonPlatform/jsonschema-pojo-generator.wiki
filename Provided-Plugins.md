@@ -134,10 +134,10 @@ To Use:
 The uuid should be specified as a reference in your json schema file:
 
           "myProperty": {
-                   "$ref": "#/definitions/UUID"
+                   "$ref": "#/definitions/java.util.UUID"
            },
            "definitions": {
-                   "UUID": {
+                   "java.util.UUID": {
                        "type": "string",
                        "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
                    }
