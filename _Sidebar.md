@@ -5,6 +5,4 @@
   * [[Plugins|Plugins]]
     * [[Provided Plugins|Provided Plugins]]
     * [[Plugin Development|Plugin Development]]
-    * [[Provided Generator Plugins|Provided Generator Plugins]]
-    * [[Provided TypeName Plugins|Provided TypeName Plugins]]
     * [[Definition|Definition]]
