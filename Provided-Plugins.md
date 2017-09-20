@@ -1,7 +1,7 @@
 ## ClassModifyingPlugin
 
 ### AddFieldsAndMethodsToClassPlugin 
-Plugin that adds fields, a constructor and getter methods to a class's Type Specification. Without this plugin each class will be generated with no fields nor getter methods and with an empty constructor. For this reason this class is added by default; although it is possible to override it should you need to change it's behaviour.
+Plugin that adds fields, a constructor and get methods to a class's Type Specification. Without this plugin each class will be generated with no fields nor get methods and with an empty constructor. For this reason this class is added by default; although it is possible to override it should you need to change it's behavior.
 
 ### GenerateBuilderForClassPlugin 
 Adds a builder for the class as an static inner class and a static method for accessing the builder. For example, a class _MyClass_ specified with one property _myProperty_ would be generated thusly:
@@ -127,11 +127,11 @@ For example:
       }
  
 ### CustomReturnTypePlugin
-Adds support for using {@see UUID} as return types and constructor parameters in the generated class.
+Adds support for using UUID or other custom types as return types and constructor parameters in the generated class.
  
 To Use:
 
-The uuid should be specified as a reference in your json schema file:
+The java.util.UUID should be specified as the reference name in your json schema file:
 
           "myProperty": {
                    "$ref": "#/definitions/java.util.UUID"
@@ -144,7 +144,7 @@ The uuid should be specified as a reference in your json schema file:
            }
  
  
-The name UUID in the definition is important as this is how we specify that the types should be of type UUID.
+The name java.util.UUID in the definition is important as this will be converted to the type of the field.
  
 This will generate the following code:
 
