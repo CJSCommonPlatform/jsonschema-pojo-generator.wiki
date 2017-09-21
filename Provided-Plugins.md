@@ -162,7 +162,7 @@ This will generate the following code:
              }
  
 ## NameGeneratablePlugin
-### RootFieldNameGeneratorPlugin
+### RootNameGeneratorPlugin
 Generate the root class name from a schema filename.
 
 The filename extension is removed, any prepending '.' are removed from the filename and then all '-' are removed and the first letter after each '-' is capitalized.
