@@ -58,5 +58,5 @@ There can only be one Name Generatable Plugin present, it will decide the field 
 ## Usage
 
 * [[Provided Plugins|Provided Plugins]] - Description of provided plugins
-* [[Plugin Development|Plugin Development]] - How to develop a custom Plugins
+* [[Plugin Development|Plugin Development]] - How to develop custom Plugins
 * [[Definition|Definition]] - Description of the internal model used for generation
