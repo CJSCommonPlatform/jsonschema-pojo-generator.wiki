@@ -8,9 +8,9 @@ Add plugins to the generator by adding the plugins tag to the generatorPropertie
       ...
       <generatorProperties>
         <plugins>
-          uk.gov.justice.generation.pojo.plugin.classmodifying.MakeClassSerializablePlugin,
-          uk.gov.justice.generation.pojo.plugin.typemodifying.SupportJavaOptionalsPlugin,
-          uk.gov.justice.generation.pojo.plugin.typemodifying.CustomReturnTypePlugin
+          <plugin>uk.gov.justice.generation.pojo.plugin.classmodifying.MakeClassSerializablePlugin</plugin>
+          <plugin>uk.gov.justice.generation.pojo.plugin.typemodifying.SupportJavaOptionalsPlugin</plugin>
+          <plugin>uk.gov.justice.generation.pojo.plugin.typemodifying.CustomReturnTypePlugin</plugin>
         </plugins>
       </generatorProperties>
       ...
