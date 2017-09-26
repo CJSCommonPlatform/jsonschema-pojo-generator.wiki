@@ -39,7 +39,7 @@ You can disable the default POJO Builder plugin (GenerateBuilderForClassPlugin),
       <generatorProperties>
         <excludeDefaultPlugins>true</excludeDefaultPlugins>
         <plugins>
-          uk.gov.justice.generation.pojo.plugin.classmodifying.AddFieldsAndMethodsToClassPlugin
+          <plugin>uk.gov.justice.generation.pojo.plugin.classmodifying.AddFieldsAndMethodsToClassPlugin</plugin>
         </plugins>
       </generatorProperties>
       ...
