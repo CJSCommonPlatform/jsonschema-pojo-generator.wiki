@@ -131,3 +131,8 @@ will generate two java classes:
 * [[Array Schema|Array Schema]] - Description of support for array schemas
 * [[Reference Schema|Reference Schema]] - Description of support for reference schemas 
 * [[Plugins|Plugins]] - How to use and write your own plugin generators
+
+## Quirks/Caveats
+* Arrays must be of the same type
+* Enums must be Strings (empty strings are supported with BLANK enumeration)
+* ‘not’ not supported
