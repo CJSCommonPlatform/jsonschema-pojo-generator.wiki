@@ -126,11 +126,11 @@ For example:
            }
       }
  
-### * CustomReturnTypePlugin
+### CustomReturnTypePlugin
 Adds support for using custom types as return types and constructor parameters in the generated class.
  
 To Use:
-Set the typeMappings tag in the generatorProperties tag.  The name of the type mapping nested tag corresponds to the name of the definition being referenced in the schema and the value of the tag is the Java Class type.  For example:
+Set the typeMappings tag in the generatorProperties tag.  The name of the type mapping nested tag corresponds to the name of the definition being referenced in the schema and the value of the tag is the Java Class type to be used when generating the Java POJO.  For example:
 
     <typeMappings>
         <uuid>java.util.UUID</uuid>
