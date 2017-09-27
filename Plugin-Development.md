@@ -72,7 +72,7 @@ Plugins can be constructed by the generator through a no argument constructor or
     }
 
 ## Plugin Compatibility
-Plugins can be constructed that are incompatible with each other, for example the MakeClassSerializablePlugin and the SupportJavaOptionalsPlugin.  To avoid both plugins being used together the checkCompatibilityWith method from the Plugin interface.
+Plugins can be constructed that are incompatible with each other, for example the MakeClassSerializablePlugin and the SupportJavaOptionalsPlugin.  To avoid both plugins being used together override the checkCompatibilityWith method from the Plugin interface.
 
     public interface Plugin {
     
