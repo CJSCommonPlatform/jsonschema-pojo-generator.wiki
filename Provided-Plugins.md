@@ -137,7 +137,7 @@ Set the typeMappings tag in the generatorProperties tag.  The name of the type m
         <date>java.time.ZonedDateTime</date>
     </typeMappings>
 
-The uuid will be the definition name and is referenced in your json schema file:
+The uuid and date will be the definition names and are referenced in your json schema file:
 
           "myId": {
                    "$ref": "#/definitions/uuid"
