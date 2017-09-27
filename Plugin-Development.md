@@ -3,7 +3,7 @@ Plugins that modify the generated classes. These can be plugins for example, add
 
 All Class Generator Plugins implement the ClassGeneratorPlugin interface:
 
-    public interface ClassModifyingPlugin {
+    public interface ClassModifyingPlugin extends Plugin {
     
         /**
          * Modifies the generation of a class.
@@ -24,7 +24,7 @@ Plugins that modify return types and parameters of generated classes. For exampl
 
 All Type Name Plugins implement the TypeNamePlugin interface:
 
-    public interface TypeModifyingPlugin {
+    public interface TypeModifyingPlugin extends Plugin {
     
         /**
          * Modifies the TypeName (used as constructor parameters and getter return types) of
@@ -32,18 +32,22 @@ All Type Name Plugins implement the TypeNamePlugin interface:
          *
          * @param typeName The type name to be modified
          * @param definition The FieldDefinition of the type to be modified
+         * @param pluginContext The {@link PluginContext}
          *
          * @return The modified type name
          */
-        TypeName modifyTypeName(final TypeName typeName, final Definition definition);
+        TypeName modifyTypeName(
+                final TypeName typeName,
+                final Definition definition,
+                final PluginContext pluginContext);
     }
 
 ## Name Generatable Plugin
-Plugins that produce a root field name for the root schema from a file.  The plugin can decide to parse the schema for a description field or parse the schema filename to create an appropriate name for the schema.  Note: the field name is converted to produce the Class name at generation time, by uppercasing the first character of the field name.
+Plugins that produce a root field name for the root schema from a file.  The plugin can decide to parse the schema for a description field or parse the schema filename to create an appropriate name for the schema.  Note: the field name is converted to produce the Class name at generation time, by upper casing the first character of the field name.
 
 All Name Generatable Plugins implement the NameGeneratablePlugin interface:
 
-    public interface NameGeneratablePlugin {
+    public interface NameGeneratablePlugin extends Plugin {
     
         /**
          * Generates a schema field name for the root schema from the {@link Schema} and schema
@@ -53,5 +57,16 @@ All Name Generatable Plugins implement the NameGeneratablePlugin interface:
          * @param schemaFilename the schema filename to produce a field name for
          * @return the root field name
          */
-        String rootFieldNameFrom(final Schema schema, final String schemaFilename);
+        String rootFieldNameFrom(final Schema schema,
+                                 final String schemaFilename,
+                                 final PluginContext pluginContext);
+    }
+
+## Plugin Construction
+Plugins can be constructed by the generator through a no argument constructor or an annotated factory method.  The factory method must be static, be annotated with uk.gov.justice.generation.pojo.plugin.FactoryMethod and return an instance of the plugin.  For example:
+
+    @FactoryMethod
+    public static CustomReturnTypePlugin create() {
+        ...
+        return new CustomReturnTypePlugin(customReturnTypeMapper);
     }
