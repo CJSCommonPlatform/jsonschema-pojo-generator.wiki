@@ -126,38 +126,54 @@ For example:
            }
       }
  
-### CustomReturnTypePlugin
-Adds support for using UUID or other custom types as return types and constructor parameters in the generated class.
+### * CustomReturnTypePlugin
+Adds support for using custom types as return types and constructor parameters in the generated class.
  
 To Use:
+Set the typeMappings tag in the generatorProperties tag.  The name of the type mapping nested tag corresponds to the name of the definition being referenced in the schema and the value of the tag is the Java Class type.  For example:
 
-The java.util.UUID should be specified as the reference name in your json schema file:
+    <typeMappings>
+        <uuid>java.util.UUID</uuid>
+        <date>java.time.ZonedDateTime</date>
+    </typeMappings>
 
-          "myProperty": {
-                   "$ref": "#/definitions/java.util.UUID"
+The uuid will be the definition name and is referenced in your json schema file:
+
+          "myId": {
+                   "$ref": "#/definitions/uuid"
+           },
+          "myDate": {
+                   "$ref": "#/definitions/date"
            },
            "definitions": {
-                   "java.util.UUID": {
+                   "uuid": {
                        "type": "string",
                        "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
+                   },
+                   "date": {
+                       "type": "string",
+                       "pattern": "^[1|2][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$"
                    }
            }
- 
- 
-The name java.util.UUID in the definition is important as this will be converted to the type of the field.
  
 This will generate the following code:
 
              public class MyClass {
  
-                   private final UUID myProperty;
+                   private final ZonedDateTime myDate;
+                   private final UUID myId;
  
-                   public MyClass(final UUID myProperty) {
-                       this.myProperty = myProperty;
+                   public MyClass(final ZonedDateTime myDate, final UUID myId) {
+                       this.myDate = myDate;
+                       this.myId = myId;
                    }
- 
-                   public UUID getMyProperty() {
-                       return myProperty;
+
+                   public ZonedDateTime getMyDate() {
+                       return myDate;
+                   }
+
+                   public UUID getMyId() {
+                       return myId;
                    }
              }
  
