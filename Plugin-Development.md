@@ -70,3 +70,26 @@ Plugins can be constructed by the generator through a no argument constructor or
         ...
         return new CustomReturnTypePlugin(customReturnTypeMapper);
     }
+
+## Plugin Compatibility
+Plugins can be constructed that are incompatible with each other, for example the MakeClassSerializablePlugin and the SupportJavaOptionalsPlugin.  To avoid both plugins being used together the checkCompatibilityWith method from the Plugin interface.
+
+    public interface Plugin {
+    
+        default void checkCompatibilityWith(final List<String> pluginNames)  {}
+    }
+
+This can be implemented to throw an IncompatiblePluginException, for example:
+
+    @Override
+    public void checkCompatibilityWith(final List<String> pluginNames) {
+
+        final String incompatiblePluginClassName = SupportJavaOptionalsPlugin.class.getName();
+
+        if (pluginNames.contains(incompatiblePluginClassName)) {
+            throw new IncompatiblePluginException(format(
+                    "Plugin '%s' is incompatible with plugin '%s' and should not be run together",
+                    getClass().getName(),
+                    incompatiblePluginClassName));
+        }
+    }
