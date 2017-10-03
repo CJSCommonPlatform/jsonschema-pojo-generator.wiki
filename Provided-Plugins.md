@@ -53,6 +53,7 @@ This plugin allows pojos to support additional properties in your json file. The
 If this is set to true then it would be possible to have a json document that fulfils the schema, but would fail to be parsed into the java pojo. This plugin adds a java.util.Map as a field in your pojo with getters and setters for access. This is then parsable to and from json:
 
     public class MyPojo {
+
         private final UUID myProperty;
         private final Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -126,57 +127,81 @@ For example:
            }
       }
  
-### CustomReturnTypePlugin
-Adds support for using custom types as return types and constructor parameters in the generated class.
- 
-To Use:
-Set the typeMappings tag in the generatorProperties tag.  The name of the type mapping nested tag corresponds to the name of the definition being referenced in the schema and the value of the tag is the Java Class type to be used when generating the Java POJO.  For example:
+### ReferenceCustomReturnTypePlugin
+Adds support for using reference custom java types as return types and constructor parameters in the generated class.
 
-    <typeMappings>
-        <uuid>java.util.UUID</uuid>
-        <date>java.time.ZonedDateTime</date>
-    </typeMappings>
+To Use: Set the typeMappings tag in the generatorProperties tag.  The <name> tag of the type mapping corresponds to the name of the definition being referenced in the schema, the <implementation> tag is the Java Class type to be used when generating the Java POJO, and the <type> tag defines this as a reference mapping type.  For example:
 
-The uuid and date will be the definition names and are referenced in your json schema file:
+         <typeMappings>
+              <typeMapping>
+                  <name>date</name>
+                  <type>reference</type>
+                  <implementation>java.time.ZonedDateTime</implementation>
+              </typeMapping>
+         </typeMappings>
 
-          "myId": {
-                   "$ref": "#/definitions/uuid"
-           },
-          "myDate": {
-                   "$ref": "#/definitions/date"
-           },
-           "definitions": {
-                   "uuid": {
-                       "type": "string",
-                       "pattern": "^[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}$",
-                   },
-                   "date": {
-                       "type": "string",
-                       "pattern": "^[1|2][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$"
-                   }
-           }
+The name value of "date" will be the definition name and is referenced in your json schema file:
+
+         "myProperty": {
+             "$ref": "#/definitions/date"
+         },
+         "definitions": {
+             "date": {
+                 "type": "string",
+                 "pattern": "^[1|2][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$"
+             }
+         }
  
 This will generate the following code:
 
-             public class MyClass {
- 
-                   private final ZonedDateTime myDate;
-                   private final UUID myId;
- 
-                   public MyClass(final ZonedDateTime myDate, final UUID myId) {
-                       this.myDate = myDate;
-                       this.myId = myId;
-                   }
+         public class MyClass {
 
-                   public ZonedDateTime getMyDate() {
-                       return myDate;
-                   }
+             private final ZonedDateTime myProperty;
 
-                   public UUID getMyId() {
-                       return myId;
-                   }
+             public MyClass(final ZonedDateTime myProperty) {
+                 this.myProperty = myProperty;
              }
- 
+
+             public ZonedDateTime getMyProperty() {
+                 return myProperty;
+             }
+         }
+
+### FormatCustomReturnTypePlugin
+Adds support for using format custom java types as return types and constructor parameters in the generated class.
+
+To Use: Set the typeMappings tag in the generatorProperties tag.  The <name> tag of the type mapping corresponds to the format value of a string field in the schema, the <implementation> tag is the Java Class type to be used when generating the Java POJO, and the <type> tag defines this as a format mapping type.  For example:
+
+         <typeMappings>
+             <typeMapping>
+                 <name>date-time</name>
+                 <type>format</type>
+                 <implementation>java.time.ZonedDateTime</implementation>
+             </typeMapping>
+         </typeMappings>
+
+The name value of "date" will be the definition name and is referenced in your json schema file:
+
+         "myProperty": {
+             "type": "string",
+             "format": "date-time"
+         }
+
+This will generate the following code:
+
+         public class MyClass {
+
+             private final ZonedDateTime myProperty;
+
+             public MyClass(final ZonedDateTime myProperty) {
+                 this.myProperty = myProperty;
+             }
+
+             public ZonedDateTime getMyProperty() {
+                 return myProperty;
+             }
+         }
+         
 ## NameGeneratablePlugin
 ### RootNameGeneratorPlugin
 Generate the root class name from a schema filename.
